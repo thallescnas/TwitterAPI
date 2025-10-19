@@ -1,13 +1,11 @@
 package me.natu.twitter.twitter.controller;
 
+import me.natu.twitter.twitter.dto.FeedItemDTO;
 import me.natu.twitter.twitter.dto.PubCreateDTO;
 import me.natu.twitter.twitter.models.Pub;
 import me.natu.twitter.twitter.service.PubService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("pub")
@@ -19,8 +17,9 @@ public class PubController {
         this.service = service;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<PubCreateDTO> createPub(@RequestBody Pub pub) {
-
+    @GetMapping("/feed")
+    public ResponseEntity<?> getFeed(@RequestParam(value = "page", defaultValue = 0) int page,
+                                     @RequestParam(value = "pageSize", defaultValue = "10") int pageSize) {
+        return ResponseEntity.ok(service.getFeed(page, pageSize));
     }
 }

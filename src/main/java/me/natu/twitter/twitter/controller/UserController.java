@@ -30,26 +30,14 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<Object> register(@RequestBody User user) {
-        if(!service.existsUser(user.getUsername())) {
-            service.registerUser(user, user.getPasswd());
-        } else throw new UserExistsException("User already exists!");
+    public ResponseEntity<?> register(@RequestBody User user) {
+        service.registerUser(user, user.getPasswd());
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest l) {
-        if(service.existsUser(l.username()) && service.getEncoder().matches(l.password(), service.findUserByUsername(l.username()).getPasswd())) {
-            Instant expiresIn = Instant.now().plusSeconds(86400L);
-            JwtClaimsSet claims = JwtClaimsSet.builder()
-                    .issuer("tuita")
-                    .subject(service.findUserByUsername(l.username()).getId().toString())
-                    .issuedAt(Instant.now())
-                    .expiresAt(expiresIn)
-                    .build();
-            String token = jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
-            return ResponseEntity.ok(new LoginResponse(token, 86400L));
-        } else throw new BadCredentialsException("Login ou senha incorretos!");
+    public ResponseEntity<?> login(@RequestBody LoginRequest l) {
+        return ResponseEntity.ok(service.loginUser(l.username(), l.password()));
     }
 
 }

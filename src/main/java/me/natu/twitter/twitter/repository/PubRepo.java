@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-public interface PubRepo extends JpaRepository<Pub, long> {
+public interface PubRepo extends JpaRepository<Pub, Long> {
 
     List<Pub> findAllByUser(User user);
     Optional<Pub> findByUser(User user);
